@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Talkgrid — Single-switch communication board</title>
+    <meta name="description" content="A customisable in-browser communication board operable with one key or one switch." />
+    <script type="module" crossorigin src="/talkgrid/assets/index-CI9f-_GT.js"></script>
+    <link rel="stylesheet" crossorigin href="/talkgrid/assets/index-WMZEtwb1.css">
+  </head>
+  <body>
+    <a class="tg-skip-link" href="#scan-root">Skip to board</a>
+
+    <header class="tg-header" role="banner">
+      <h1 class="tg-header__title">Talkgrid</h1>
+    </header>
+
+    <!-- Speech unavailable banner (shown by main.ts when Web Speech API is absent) -->
+    <div
+      id="speech-banner"
+      class="tg-banner"
+      role="alert"
+      aria-live="polite"
+      hidden
+    >
+      <p class="tg-banner__msg">
+        Speech is not available in this browser. Cells will still highlight when activated.
+      </p>
+      <button type="button" class="tg-banner__dismiss" aria-label="Dismiss speech notice">
+        Dismiss
+      </button>
+    </div>
+
+    <!--
+      scan-root is the Scanner's container.
+      main.ts appends:
+        1. a settings row (#settings-bar) as the first data-scan-row
+        2. the board grid rows (#board-container) as subsequent data-scan-rows
+    -->
+    <div id="scan-root" class="tg-scan-root" aria-label="Communication board and controls">
+      <nav id="settings-bar" class="tg-settings" aria-label="Board settings"></nav>
+      <main id="board-container" class="tg-board" aria-label="Communication board"></main>
+    </div>
+
+  </body>
+</html>
