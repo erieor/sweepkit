@@ -1,0 +1,40 @@
+/**
+ * scan.css — Sweepkit shared focus styles
+ *
+ * Apps import this file and override --sk-* custom properties
+ * in their own stylesheet to theme the scan highlight.
+ */
+
+:root {
+  --sk-focus-outline: 3px solid #005fcc;
+  --sk-focus-bg: #e8f0fe;
+  --sk-row-outline: 2px dashed #005fcc;
+  --sk-row-bg: #f0f4ff;
+  --sk-focus-transition-duration: 0.12s;
+}
+
+.sk-focused {
+  outline: var(--sk-focus-outline);
+  outline-offset: 2px;
+  background-color: var(--sk-focus-bg);
+  transition:
+    background-color var(--sk-focus-transition-duration) ease,
+    outline-color var(--sk-focus-transition-duration) ease;
+}
+
+.sk-row-focused {
+  outline: var(--sk-row-outline);
+  outline-offset: 2px;
+  background-color: var(--sk-row-bg);
+  transition:
+    background-color var(--sk-focus-transition-duration) ease,
+    outline-color var(--sk-focus-transition-duration) ease;
+}
+
+/* Respect user's motion preference — no transitions */
+@media (prefers-reduced-motion: reduce) {
+  .sk-focused,
+  .sk-row-focused {
+    transition: none;
+  }
+}

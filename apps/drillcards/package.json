@@ -1,0 +1,17 @@
+{
+  "name": "@sweepkit/drillcards",
+  "version": "2024.01.01",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@sweepkit/scan-engine": "*"
+  },
+  "devDependencies": {
+    "vite": "^5.4.0"
+  }
+}

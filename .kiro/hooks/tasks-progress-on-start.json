@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Tasks progress on session start",
+      "trigger": "SessionStart",
+      "description": "At session start, reads tasks.md and reports the current group and first incomplete task so the developer immediately knows where to continue.",
+      "action": {
+        "type": "command",
+        "command": "TASKS=\"/workspace/sweepkit/.kiro/specs/sweepkit-mvp/tasks.md\"\nif [ ! -f \"$TASKS\" ]; then exit 0; fi\n\n# Find the first incomplete task group (first line matching '- [ ]')\nFIRST_INCOMPLETE=$(grep -n '\\- \\[ \\]' \"$TASKS\" | head -1)\nif [ -z \"$FIRST_INCOMPLETE\" ]; then\n  echo \"All tasks in tasks.md are marked complete. Consider running the completion checklist.\"\n  exit 0\nfi\n\n# Find which Group heading precedes that line\nLINE_NUM=$(echo \"$FIRST_INCOMPLETE\" | cut -d: -f1)\nGROUP=$(awk \"NR<=$LINE_NUM\" \"$TASKS\" | grep -E '^## Group' | tail -1)\nTASK_LINE=$(echo \"$FIRST_INCOMPLETE\" | sed 's/^[0-9]*://' | xargs)\n\necho \"Next up in tasks.md:\"\necho \"  Group: $GROUP\"\necho \"  First incomplete task: $TASK_LINE\"\necho \"\"\necho \"Open .kiro/specs/sweepkit-mvp/tasks.md for the full list.\"\nexit 0",
+        "timeout": 10
+      }
+    }
+  ]
+}

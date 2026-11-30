@@ -1,0 +1,28 @@
+{
+  "name": "@sweepkit/scan-engine",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./dist/scan-engine.js",
+  "module": "./dist/scan-engine.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/scan-engine.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./scan.css": "./src/scan.css"
+  },
+  "files": ["dist", "src/scan.css"],
+  "scripts": {
+    "build": "vite build && tsc --project tsconfig.json",
+    "dev": "vite build --watch",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "vite": "^5.4.0",
+    "vitest": "^2.0.5",
+    "jsdom": "^24.1.1",
+    "@vitest/coverage-v8": "^2.0.5"
+  }
+}

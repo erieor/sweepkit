@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Accessibility and single-switch reminder",
+      "trigger": "PostFileCreate",
+      "matcher": "apps/(talkgrid|drillcards)/src/.*\\.(ts|html)$",
+      "action": {
+        "type": "agent",
+        "prompt": "A new source file has been created in one of the Sweepkit apps. Before writing or reviewing this file, confirm it follows the single-switch contract:\n\n1. Every interactive element must carry `data-scan-row` and `data-scan-cell` attributes so the scan engine can discover it. Never rely on mouse hover for activation.\n2. Every interactive element must have an accessible name via `aria-label` or a visible `<label>`. Use `role` where the semantic HTML element alone is insufficient.\n3. No new feature may require simultaneous keypresses. Space and Enter must both trigger the action.\n4. If this file introduces a `<dialog>`, it must trap focus while open and call `scanner.stop()` on open / `scanner.start()` on close.\n5. Any CSS transition on a focused or highlighted element must be guarded by `@media (prefers-reduced-motion: reduce) { transition: none; }`.\n6. Colour contrast for all text must be ≥ 4.5:1 (normal text) or ≥ 3:1 (large text) against its background.\n\nIf the file cannot satisfy all six points as written, flag the gap before finishing."
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "TypeScript type-check on save",
+      "trigger": "PostFileSave",
+      "description": "Runs tsc --noEmit across the workspace whenever a TypeScript source file is saved, and feeds any errors back to the agent.",
+      "matcher": "\\.ts$",
+      "action": {
+        "type": "command",
+        "command": "cd /workspace/sweepkit && npx tsc --noEmit --project tsconfig.base.json 2>&1 | head -50 || true",
+        "timeout": 60
+      }
+    }
+  ]
+}

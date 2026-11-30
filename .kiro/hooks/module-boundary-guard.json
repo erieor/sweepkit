@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Module boundary guard",
+      "trigger": "PostFileSave",
+      "description": "Checks saved TypeScript files for cross-app imports or scan-engine importing from apps, both of which violate module boundary rules.",
+      "matcher": "\\.ts$",
+      "action": {
+        "type": "command",
+        "command": "FILE=$(echo \"$KIRO_FILE_PATH\" 2>/dev/null || cat /dev/stdin | python3 -c \"import sys,json; d=json.load(sys.stdin); print(d.get('path',''))\" 2>/dev/null)\nif [ -z \"$FILE\" ]; then exit 0; fi\n\n# Check for cross-app imports: talkgrid importing drillcards or vice versa\nif echo \"$FILE\" | grep -q 'apps/talkgrid'; then\n  if grep -qE \"from ['\\\"].*drillcards\" \"$FILE\" 2>/dev/null; then\n    echo \"SCOPE VIOLATION: $FILE imports from apps/drillcards. Apps must not import from each other — only from packages/scan-engine.\"\n    exit 0\n  fi\nfi\nif echo \"$FILE\" | grep -q 'apps/drillcards'; then\n  if grep -qE \"from ['\\\"].*talkgrid\" \"$FILE\" 2>/dev/null; then\n    echo \"SCOPE VIOLATION: $FILE imports from apps/talkgrid. Apps must not import from each other — only from packages/scan-engine.\"\n    exit 0\n  fi\nfi\n\n# Check scan-engine doesn't import from apps\nif echo \"$FILE\" | grep -q 'packages/scan-engine'; then\n  if grep -qE \"from ['\\\"].*(talkgrid|drillcards)\" \"$FILE\" 2>/dev/null; then\n    echo \"SCOPE VIOLATION: packages/scan-engine imports from an app. The engine must have no knowledge of Talkgrid or Drillcards.\"\n    exit 0\n  fi\nfi\n\nexit 0",
+        "timeout": 15
+      }
+    }
+  ]
+}

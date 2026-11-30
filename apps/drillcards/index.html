@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Drillcards — Single-switch flashcard tutor</title>
+    <meta name="description" content="A one-switch flashcard tutor operable with one key or one switch. Show, Got it, Again." />
+  </head>
+  <body>
+    <a class="dc-skip-link" href="#card-container">Skip to cards</a>
+
+    <header class="dc-header" role="banner">
+      <h1 class="dc-header__title">Drillcards</h1>
+    </header>
+
+    <!--
+      card-container is the Scanner's root.
+      main.ts rebuilds its contents on every phase transition:
+        FRONT  — one "Reveal answer" button
+        BACK   — answer text + "Got it" / "Again" buttons
+        SUMMARY — score display + "Start again" button
+    -->
+    <main id="card-container" class="dc-container" aria-label="Flashcard session" aria-live="polite"></main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
