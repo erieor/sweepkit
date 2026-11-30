@@ -4,6 +4,8 @@
    own visual theme and layout (distinct from Talkgrid).
    ============================================================ */
 
+@import '@sweepkit/scan-engine/scan.css';
+
 /* ── Reset & base ─────────────────────────────────────────── */
 *,
 *::before,

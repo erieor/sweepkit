@@ -4,6 +4,8 @@
    visual theme and layout.
    ============================================================ */
 
+@import '@sweepkit/scan-engine/scan.css';
+
 /* ── Reset & base ─────────────────────────────────────────── */
 *,
 *::before,
