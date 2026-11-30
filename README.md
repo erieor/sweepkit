@@ -9,6 +9,8 @@ A lean open-source template for building single-switch web applications — full
 | **Talkgrid** | Customizable in-browser communication board with Web Speech | `npm run dev:talkgrid` | [https://erieor.github.io/sweepkit/talkgrid/](https://erieor.github.io/sweepkit/talkgrid/) |
 | **Drillcards** | One-switch flashcard tutor (show / got it / again) | `npm run dev:drillcards` | [https://erieor.github.io/sweepkit/drillcards/](https://erieor.github.io/sweepkit/drillcards/) |
 
+The project homepage is at [https://erieor.github.io/sweepkit/](https://erieor.github.io/sweepkit/).
+
 ## Quick start
 
 ```bash
