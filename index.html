@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sweepkit — single-switch web apps</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f5f5f0;
+      --surface: #ffffff;
+      --ink: #1a1a1a;
+      --muted: #555;
+      --accent: #1a4b8c;
+      --accent-hover: #0f3166;
+      --border: #d0cfc8;
+      --radius: 10px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111;
+        --surface: #1e1e1e;
+        --ink: #f0f0f0;
+        --muted: #aaa;
+        --accent: #6ea8fe;
+        --accent-hover: #9ec5fe;
+        --border: #333;
+      }
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem 4rem;
+    }
+
+    main {
+      width: 100%;
+      max-width: 680px;
+    }
+
+    header {
+      margin-bottom: 2.5rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .tagline {
+      margin-top: 0.6rem;
+      font-size: 1.1rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    section {
+      margin-bottom: 2.5rem;
+    }
+
+    h2 {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 0.9rem;
+    }
+
+    p {
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    p + p {
+      margin-top: 0.75rem;
+    }
+
+    .app-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .app-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem 1.5rem;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .app-card { transition: none; }
+    }
+
+    .app-card:hover, .app-card:focus-visible {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
+      outline: none;
+    }
+
+    .app-card:focus-visible {
+      box-shadow: 0 0 0 3px var(--accent);
+    }
+
+    .app-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+
+    .app-desc {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .app-url {
+      margin-top: 0.9rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      word-break: break-all;
+    }
+
+    .repo-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--accent);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+
+    .repo-link:hover, .repo-link:focus-visible {
+      border-bottom-color: var(--accent-hover);
+      color: var(--accent-hover);
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+
+    footer {
+      margin-top: 3rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Sweepkit</h1>
+      <p class="tagline">A lean open-source template for single-switch web apps —<br>
+        fully usable with one key, one button, or an external AT switch.</p>
+    </header>
+
+    <section aria-labelledby="about-heading">
+      <h2 id="about-heading">What it is</h2>
+      <p>Sweepkit provides a shared scan engine that handles row-column auto-scan,
+        visible focus, and Space / Enter / external-switch input. Any app built on
+        it inherits that behaviour for free.</p>
+      <p>Two distinct apps ship from this repo. They are not reskins of each other —
+        they use the same engine to solve different problems.</p>
+    </section>
+
+    <section aria-labelledby="apps-heading">
+      <h2 id="apps-heading">Apps</h2>
+      <div class="app-grid">
+        <a class="app-card" href="/sweepkit/talkgrid/">
+          <span class="app-name">Talkgrid</span>
+          <span class="app-desc">Customisable in-browser communication board.
+            Selected cells are spoken aloud. Boards save locally — no accounts,
+            no server.</span>
+          <span class="app-url">erieor.github.io/sweepkit/talkgrid/</span>
+        </a>
+        <a class="app-card" href="/sweepkit/drillcards/">
+          <span class="app-name">Drillcards</span>
+          <span class="app-desc">One-switch flashcard tutor with show / got&nbsp;it /
+            again controls, its own scoring, and its own card format.</span>
+          <span class="app-url">erieor.github.io/sweepkit/drillcards/</span>
+        </a>
+      </div>
+    </section>
+
+    <section aria-labelledby="source-heading">
+      <h2 id="source-heading">Source</h2>
+      <p>
+        <a class="repo-link" href="https://github.com/erieor/sweepkit">
+          github.com/erieor/sweepkit
+        </a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>MIT licence &mdash; no tracking, no backend, no accounts.</p>
+  </footer>
+</body>
+</html>
