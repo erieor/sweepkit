@@ -185,9 +185,9 @@ Tasks are ordered so each builds on what precedes it. Complete each group before
 
 - [x] **5.3** Confirm GitHub Pages configuration
   - Root `README.md` documents the live URLs: `https://erieor.github.io/sweepkit/talkgrid/` and `https://erieor.github.io/sweepkit/drillcards/`
-  - Both `vite.config.ts` base paths confirmed: `base: '/talkgrid/'` and `base: '/drillcards/'`
+  - Both `vite.config.ts` base paths corrected to include the repo prefix: `base: '/sweepkit/talkgrid/'` and `base: '/sweepkit/drillcards/'` (without the prefix, assets 404 on the project-site host)
   - Added root `LICENSE` (MIT) and `.gitignore` (ignores `node_modules/`, `dist/`, `.env`, OS junk; does not ignore `.kiro`)
-  - _Verifies_: build artifacts use `/talkgrid/assets/…` and `/drillcards/assets/…` paths ✓
+  - _Verifies_: build artifacts use `/sweepkit/talkgrid/assets/…` and `/sweepkit/drillcards/assets/…` paths ✓
 
 ---
 
